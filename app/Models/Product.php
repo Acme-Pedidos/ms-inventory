@@ -11,6 +11,9 @@ class Product extends Model
 
     protected $table = 'products';
 
+    protected $keyType = 'string';
+    public $incrementing = false;
+
     protected $casts = [
         'created_at' => 'datetime',
         'updated_at' => 'datetime',

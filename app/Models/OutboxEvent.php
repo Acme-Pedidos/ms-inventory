@@ -14,8 +14,18 @@ class OutboxEvent extends Model
     protected $keyType = 'string';
     public $incrementing = false;
 
+    protected $fillable = [
+        'id',
+        'aggregate_id',
+        'event_type',
+        'payload',
+        'published_at',
+    ];
+
     protected $casts = [
         'payload' => 'array',
         'published_at' => 'datetime',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
     ];
 }

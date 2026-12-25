@@ -14,9 +14,9 @@ return new class extends Migration
         $query = <<<SQL
             CREATE TABLE IF NOT EXISTS stock_items (
                 id SERIAL PRIMARY KEY,
-                id_product INTEGER NOT NULL,
+                id_product UUID NOT NULL,
                 quantity_available NUMERIC NOT NULL,
-                quantity_reserved NUMERIC NOT NULL UNIQUE,
+                quantity_reserved NUMERIC NOT NULL,
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
                 updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
                 

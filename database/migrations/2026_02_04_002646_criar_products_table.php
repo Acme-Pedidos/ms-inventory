@@ -13,14 +13,14 @@ return new class extends Migration
     {
         $query = <<<SQL
             CREATE TABLE IF NOT EXISTS products (
-                id SERIAL PRIMARY KEY,
+                id UUID PRIMARY KEY,
                 name VARCHAR(255) NOT NULL,
                 sku VARCHAR(50) NOT NULL UNIQUE,
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
                 updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             );
         SQL;
-        DB::statement($query);
+        \DB::statement($query);
     }
 
     /**
@@ -28,6 +28,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        DB::statement('DROP TABLE IF EXISTS products');
+        \DB::statement('DROP TABLE IF EXISTS products');
     }
 };
